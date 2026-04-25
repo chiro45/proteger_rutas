@@ -1,14 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Food Store - Registro</title>
+    
+    <link rel="stylesheet" href="/login.css"> 
 </head>
-
 <body>
-    <h1>Hola desde el registro</h1>
-</body>
+    <div class="container">
+        <form class="login-form" id="registro-form">
+            <h1>FOOD STORE</h1>
+            <h2>Crear Cuenta</h2>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" required placeholder="tu@correo.com">
 
+            <label for="password">Contraseña:</label>
+            <input type="password" id="password" required placeholder="Mínimo 8 caracteres">
+            <label for="rol">Tipo de usuario:</label>
+            <select id="rol">
+                <option value="client">Cliente</option>
+                <option value="admin">Admin</option>
+            </select>
+            <button type="submit">REGISTRARME</button>
+            
+            <p class="registro">
+                ¿Ya tenés cuenta? <a href="../login/login.html">Iniciá sesión</a>
+            </p>
+        </form>
+    </div>
+
+    <script type="module" src="./registro.ts"></script>
+</body>
 </html>

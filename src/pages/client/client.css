@@ -1,0 +1,52 @@
+:root {
+    --color-primario: #ff6347;
+    --color-fondo: #f4f7f6;
+    --color-blanco: #ffffff;
+    --color-texto: #333;
+}
+
+body {
+    background-color: var(--color-fondo);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background-color: var(--color-blanco);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    display: flex;
+    flex-direction: column; /* Alinea los elementos uno debajo del otro */
+    align-items: center;
+    gap: 20px; /* Espacio parejo entre el texto y el botón */
+    max-width: 400px;
+}
+
+h1 {
+    color: var(--color-primario);
+    font-size: 24px;
+    margin: 0;
+}
+
+#logoutButton {
+    background-color: transparent;
+    color: var(--color-primario);
+    border: 2px solid var(--color-primario);
+    padding: 10px 30px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#logoutButton:hover {
+    background-color: var(--color-primario);
+    color: white;
+}

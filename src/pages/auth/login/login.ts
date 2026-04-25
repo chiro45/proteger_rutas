@@ -1,30 +1,54 @@
-import type { IUser } from "../../../types/IUser";
-import type { Rol } from "../../../types/Rol";
-import { navigate } from "../../../utils/navigate";
+import { type IUser } from "../../../types/IUser";
+import '../../../style.css';
+import './login.css';
 
-const form = document.getElementById("form") as HTMLFormElement;
-const inputEmail = document.getElementById("email") as HTMLInputElement;
-//const inputPassword = document.getElementById("password") as HTMLInputElement;
-const selectRol = document.getElementById("rol") as HTMLSelectElement;
+document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('login-form') as HTMLFormElement;
 
-form.addEventListener("submit", (e: SubmitEvent) => {
-  e.preventDefault();
-  const valueEmail = inputEmail.value;
-  //const valuePassword = inputPassword.value;
-  const valueRol = selectRol.value as Rol;
+    if (!form) {
+        console.error("Form element not found");
+        return;
+    }
 
-  if (valueRol === "admin") {
-    navigate("/src/pages/admin/home/home.html");
-  } else if (valueRol === "client") {
-    navigate("/src/pages/client/home/home.html");
-  }
+    form.addEventListener('submit', (e: Event) => {
+        e.preventDefault();
 
-  const user: IUser = {
-    email: valueEmail,
-    role: valueRol,
-    loggedIn: true,
-  };
+        const emailInput = document.getElementById('email') as HTMLInputElement;
+        const passwordInput = document.getElementById('password') as HTMLInputElement;
 
-  const parseUser = JSON.stringify(user);
-  localStorage.setItem("userData", parseUser);
+        const emailLogin = emailInput.value.trim().toLowerCase();
+        const passwordLogin = passwordInput.value.trim();
+
+        // 1. Validar campos vacíos
+        if (!emailLogin || !passwordLogin) {
+            alert("Por favor, completa todos los campos.");
+            return;
+        }
+
+        // 2. Obtener usuarios del localStorage
+        const usuarios: IUser[] = JSON.parse(localStorage.getItem('users') || '[]');
+        
+        // 3. Buscar usuario con email y contraseña correctos
+        const usuarioEncontrado = usuarios.find(u => 
+            u.email.toLowerCase() === emailLogin && u.password === passwordLogin
+        );
+
+        if (!usuarioEncontrado) {
+            alert("Usuario o contraseña incorrectos.");
+            return;
+        }
+
+        // 4. Guardar sesión del usuario
+        localStorage.setItem('userData', JSON.stringify(usuarioEncontrado));
+        alert("¡Inicio de sesión exitoso!");
+
+        // 5. Redirigir según rol
+        const base = window.location.origin;
+
+        if (usuarioEncontrado.rol === 'admin') {
+            window.location.href = `${base}/src/pages/admin/home/home.html`;
+        } else {
+            window.location.href = `${base}/src/pages/client/home/home.html`;
+        }
+    });
 });
