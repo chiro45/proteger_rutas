@@ -12,7 +12,6 @@ const logoutBtn = document.getElementById('logoutButton') as HTMLButtonElement;
 const btnClearCart = document.getElementById('btn-clear-cart') as HTMLButtonElement;
 
 // --- Funciones de Lógica ---
-
 const getCart = (): CartItem[] => JSON.parse(localStorage.getItem('cart') || '[]');
 
 const saveCart = (cart: CartItem[]) => {
@@ -43,28 +42,30 @@ const updateQuantity = (id: number, delta: number) => {
     }
 };
 
+// Función para eliminar el producto completo instantáneamente
+const removeFromCart = (id: number) => {
+    let cart = getCart();
+    cart = cart.filter(item => item.id !== id);
+    saveCart(cart);
+};
+
 const renderCart = () => {
     const cart = getCart();
     
-    // 1. Deshabilitar el botón de checkout (como pediste para esta entrega)
+    // Aseguramos que el botón Finalizar esté deshabilitado
     if (btnCheckout) {
         btnCheckout.disabled = true;
     }
 
-    // 2. Limpieza total de los contenedores antes de renderizar
     if (cartItemsContainer) cartItemsContainer.innerHTML = '';
 
-    // 3. Manejo de visibilidad (CLAVE PARA EL BUG)
     if (cart.length === 0) {
-        // Muestra mensaje, oculta resumen y botón vaciar
         emptyMsg?.classList.remove('hidden');
-        // Usamos display none directo para asegurar que el botón de vaciar no moleste
         if (btnClearCart) btnClearCart.style.display = 'none';
         if (cartTotalElement) cartTotalElement.textContent = '$0';
         return; 
     }
 
-    // SI HAY ITEMS: Escondemos el mensaje de vacío de forma agresiva
     emptyMsg?.classList.add('hidden'); 
     if (btnClearCart) btnClearCart.style.display = 'block';
 
@@ -75,18 +76,22 @@ const renderCart = () => {
 
         const itemRow = document.createElement('div');
         itemRow.className = 'cart-item';
+        // Estructura actualizada: Info a la izquierda, Acciones a la derecha
         itemRow.innerHTML = `
-            <div class="item-info">
-                <h4>${item.nombre}</h4>
-                <p>$${item.precio.toLocaleString('es-AR')}</p>
+            <div class="item-main-info">
+                <div class="item-text">
+                    <h4>${item.nombre}</h4>
+                    <p class="item-category">${item.categorias[0]?.nombre || 'General'}</p>
+                    <p class="item-subtotal-info">Subtotal: <strong>$${subtotal.toLocaleString('es-AR')}</strong></p>
+                </div>
             </div>
-            <div class="item-actions">
+            <div class="item-actions-wrapper">
                 <div class="quantity-controls">
                     <button class="btn-qty btn-minus" data-id="${item.id}">-</button>
                     <span>${item.cantidad}</span>
                     <button class="btn-qty btn-plus" data-id="${item.id}">+</button>
                 </div>
-                <span>Subtotal: <strong>$${subtotal.toLocaleString('es-AR')}</strong></span>
+                <button class="btn-remove-text" data-id="${item.id}">Eliminar</button>
             </div>
         `;
         cartItemsContainer?.appendChild(itemRow);
@@ -98,24 +103,30 @@ const renderCart = () => {
 };
 
 // --- Inicialización y Eventos ---
-
 document.addEventListener('DOMContentLoaded', () => {
     renderCart();
     updateCartCounter();
 
     cartItemsContainer?.addEventListener('click', (e) => {
         const target = e.target as HTMLElement;
+        const id = Number(target.dataset.id);
+
+        // Lógica de sumar/restar
         if (target.classList.contains('btn-minus') || target.classList.contains('btn-plus')) {
-            const id = Number(target.dataset.id);
             const delta = target.classList.contains('btn-plus') ? 1 : -1;
             updateQuantity(id, delta);
+        } 
+        // Lógica de eliminar (Sin alert por tu pedido de QA)
+        else if (target.classList.contains('btn-remove-text')) {
+            removeFromCart(id);
         }
     });
 
     logoutBtn?.addEventListener('click', () => logout());
     
+    // El botón Vaciar Carrito sí mantiene el confirm por seguridad global
     btnClearCart?.addEventListener('click', () => {
-        if (confirm('¿Estás seguro de que deseas vaciar el carrito?')) {
+        if (confirm('¿Estás seguro de que deseas vaciar todo el carrito?')) {
             localStorage.removeItem('cart');
             renderCart();
             updateCartCounter();

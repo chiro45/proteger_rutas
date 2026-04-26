@@ -6,17 +6,14 @@
     max-width: 1200px;
     margin: 2rem auto;
     padding: 0 20px;
-    /* Alinea las columnas al inicio para que no se estiren verticalmente */
     align-items: start; 
 }
 
-/* Contenedor de la izquierda (Lista de productos) */
 .cart-content {
     background: var(--color-blanco);
     border-radius: 12px;
     box-shadow: var(--shadow-soft);
     padding: 20px;
-    /* Asegura que la tarjeta solo crezca lo necesario */
     height: fit-content; 
 }
 
@@ -25,7 +22,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 1.5rem 0; /* Aumentamos un poco el aire entre items */
+    padding: 1.5rem 0;
     border-bottom: 1px solid #eee;
 }
 
@@ -33,15 +30,50 @@
     border-bottom: none; 
 }
 
-.item-info h4 { 
+.item-text h4 { 
     margin: 0;
     font-size: 1.1rem;
+    color: var(--color-texto);
 }
 
-.item-info p { 
-    color: var(--color-primario); 
-    font-weight: bold; 
-    margin: 4px 0 0 0; 
+.item-category {
+    font-size: 0.85rem;
+    color: #888;
+    margin: 2px 0 8px 0;
+}
+
+.item-subtotal-info {
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.item-subtotal-info strong {
+    color: var(--color-primario);
+}
+
+/* Acciones a la derecha */
+.item-actions-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+}
+
+/* Botón Eliminar Estilo Texto Sutil */
+.btn-remove-text {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    padding: 0;
+    text-decoration: none;
+}
+
+.btn-remove-text:hover {
+    color: #ff4d4d;
+    text-decoration: underline;
 }
 
 /* Controles de cantidad */
@@ -75,19 +107,7 @@
     border-color: var(--color-primario);
 }
 
-.item-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 10px;
-}
-
-.item-actions span strong {
-    color: var(--color-texto);
-    font-size: 1.05rem;
-}
-
-/* Resumen y Checkout (Columna Derecha) */
+/* --- Resumen y Checkout (Estilo Minimalista y Redondeado) --- */
 .cart-summary {
     height: fit-content;
     position: sticky;
@@ -97,53 +117,54 @@
 .summary-row {
     display: flex;
     justify-content: space-between;
-    font-size: 1.5rem;
+    align-items: center;
+    font-size: 1.4rem;
     font-weight: bold;
     margin: 1.5rem 0;
     color: var(--color-texto);
 }
 
-.checkout-wrapper {
-    margin-bottom: 1.5rem;
-    text-align: center;
+/* Botón Finalizar Compra */
+#btn-checkout:disabled {
+    width: 100%;
+    padding: 10px;        
+    background-color: #d2d2d2 !important;
+    color: #888 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    cursor: not-allowed !important;
+    font-size: 0.9rem;
+    font-weight: 400; 
+    opacity: 1;
 }
 
 .disclaimer {
     font-size: 0.8rem;
-    color: #888;
-    margin-top: 10px;
+    color: #999;
+    margin: 10px 0 20px 0;
     font-style: italic;
+    text-align: center;
+    line-height: 1.2;
 }
 
-#btn-checkout { 
-    width: 100%; 
-    padding: 12px;
-}
-
-#btn-checkout:disabled {
-    background-color: #ccc !important;
-    color: #888 !important;
-    cursor: not-allowed !important;
-    border: none !important;
-    opacity: 0.7;
-}
-
+/* Botón Vaciar Carrito (Borde gris fino y redondeado) */
 .btn-clear {
     width: 100%;
-    background: none;
+    background: white;
     border: 1px solid #ddd;
     color: #888;
     padding: 10px;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
-    font-weight: 500;
-    transition: all 0.3s;
+    font-size: 0.9rem;
+    font-weight: 400;
+    transition: all 0.2s;
 }
 
 .btn-clear:hover {
-    border-color: #ff4d4d;
-    color: #ff4d4d;
-    background-color: #fff5f5;
+    background-color: #f9f9f9;
+    border-color: #ccc;
+    color: #666;
 }
 
 /* Estado vacío */
@@ -156,29 +177,8 @@
     gap: 1.5rem;
 }
 
-.empty-icon {
-    font-size: 5rem;
-    margin-bottom: 0.5rem;
-    opacity: 0.2;
-}
-
-.empty-state h2 { 
-    font-size: 1.8rem;
-    color: var(--color-texto);
-}
-
-.empty-state p { 
-    color: #777; 
-    margin-bottom: 1rem; 
-}
-
-/* Responsive */
 @media (max-width: 768px) {
     .cart-container { 
         grid-template-columns: 1fr; 
-        gap: 1.5rem;
-    }
-    .cart-summary { 
-        position: static; 
     }
 }
