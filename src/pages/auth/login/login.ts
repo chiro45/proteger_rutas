@@ -40,7 +40,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // 4. Guardar sesión del usuario
         localStorage.setItem('userData', JSON.stringify(usuarioEncontrado));
-        alert("¡Inicio de sesión exitoso!");
 
         // 5. Redirigir según rol
         const base = window.location.origin;

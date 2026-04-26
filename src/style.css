@@ -115,6 +115,38 @@ body {
     opacity: 0.8;
 }
 
+/* --- Estilos para el Toast --- */
+#toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    /* Usamos tu variable de color primario (Tomato) */
+    background-color: var(--color-primario); 
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: transform 0.4s ease, opacity 0.4s ease;
+    opacity: 0;
+    z-index: 2000;
+}
+
+#toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* --- Estado del botón Agregado --- */
+.btn-add.added {
+    background-color: #e67e22 !important; /* Un naranja distinto o verde */
+    pointer-events: none; /* Evita doble clics rápidos */
+}
+
 .hidden {
     display: none !important;
 }

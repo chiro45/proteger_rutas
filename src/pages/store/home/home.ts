@@ -6,7 +6,6 @@ import type { ICategory } from '../../../types/category';
 import type { Product, CartItem } from '../../../types/product';
 
 // --- Elementos del DOM ---
-// Quitamos el "as HTMLInputElement" forzado aquí para poder validar si existen
 const productsGrid = document.getElementById('products-grid') as HTMLDivElement;
 const categoryList = document.getElementById('category-list') as HTMLUListElement;
 const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
@@ -17,12 +16,11 @@ let filteredProducts = [...PRODUCTS];
 let activeCategory = 'all';
 
 // --- Funciones de Carrito ---
-
 const getCart = (): CartItem[] => {
     return JSON.parse(localStorage.getItem('cart') || '[]');
 };
 
-const addToCart = (productId: number) => {
+const addToCart = (productId: number, button: HTMLButtonElement) => {
     const cart = getCart();
     const productToAdd = PRODUCTS.find(p => p.id === productId);
 
@@ -38,7 +36,27 @@ const addToCart = (productId: number) => {
 
     localStorage.setItem('cart', JSON.stringify(cart));
     updateCartCounter();
-    alert(`${productToAdd.nombre} agregado al carrito 🛒`);
+
+    // --- FEEDBACK VISUAL TEMPORAL ---
+    
+    // 1. Cambiar estado del botón
+    const originalContent = button.innerHTML;
+    button.classList.add('added');
+    button.innerHTML = '✓ Agregado';
+    button.disabled = true;
+
+    // 2. Mostrar el Toast Tomato
+    const toast = document.getElementById('toast');
+    toast?.classList.add('show');
+
+    // 3. Regresar a la normalidad tras 2 segundos
+    setTimeout(() => {
+        toast?.classList.remove('show');
+        
+        button.classList.remove('added');
+        button.innerHTML = originalContent;
+        button.disabled = false;
+    }, 2000);
 };
 
 const updateCartCounter = () => {
@@ -51,9 +69,8 @@ const updateCartCounter = () => {
 };
 
 // --- Funciones de Renderizado ---
-
 const renderProducts = (items = filteredProducts) => {
-    if (!productsGrid) return; // Protección por si no hay grilla en la página
+    if (!productsGrid) return;
     productsGrid.innerHTML = '';
 
     if (items.length === 0) {
@@ -84,7 +101,7 @@ const renderProducts = (items = filteredProducts) => {
 };
 
 const renderCategories = () => {
-    if (!categoryList) return; // Protección
+    if (!categoryList) return;
     const categories = getCategories();
     categoryList.innerHTML = '<li class="category-item active" data-category="all">Todas</li>';
     
@@ -112,39 +129,31 @@ const renderCategories = () => {
     });
 };
 
-// --- Lógica de Filtros ---
-
 const applyFilters = () => {
-    // Solo ejecutamos si existe el input de búsqueda
     const searchText = searchInput ? searchInput.value.toLowerCase().trim() : '';
-
     filteredProducts = PRODUCTS.filter((product: Product) => {
         const matchesName = product.nombre.toLowerCase().includes(searchText);
         const matchesCategory = activeCategory === 'all' || 
             product.categorias.some((c: ICategory) => c.nombre === activeCategory);
         return matchesName && matchesCategory;
     });
-
     renderProducts();
 };
 
 // --- Inicialización y Eventos ---
-
 document.addEventListener('DOMContentLoaded', () => {
     renderProducts();
     renderCategories();
     updateCartCounter();
 
-    // El evento de clic en la grilla solo si la grilla existe
     productsGrid?.addEventListener('click', (e) => {
-        const target = e.target as HTMLElement;
+        const target = e.target as HTMLButtonElement;
         if (target.classList.contains('btn-add')) {
             const id = Number(target.dataset.id);
-            addToCart(id);
+            addToCart(id, target);
         }
     });
 
     searchInput?.addEventListener('input', applyFilters);
-
     logoutBtn?.addEventListener('click', () => logout());
 });
