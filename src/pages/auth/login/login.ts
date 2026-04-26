@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (usuarioEncontrado.rol === 'admin') {
             window.location.href = `${base}/src/pages/admin/home/admin.html`;
         } else {
-            window.location.href = `${base}/src/pages/client/home/client.html`;
+            window.location.href = `${base}/src/pages/store/home/home.html`;
         }
     });
 });

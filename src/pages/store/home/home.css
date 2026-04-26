@@ -1,0 +1,122 @@
+/* Layout Principal de la Tienda */
+.store-container {
+    display: grid;
+    grid-template-columns: 250px 1fr;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 20px;
+}
+
+/* Sidebar de Categorías */
+.sidebar { height: fit-content; }
+
+#category-list {
+    list-style: none;
+    margin-top: 1rem;
+}
+
+.category-item {
+    padding: 10px;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.3s;
+}
+
+.category-item:hover, .category-item.active {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+/* Buscador (Sección de Productos) */
+.search-container {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: flex-start;
+}
+
+.search-container input {
+    padding: 12px 20px; /* Un poquito más de padding para que se vea como la imagen */
+    border-radius: 25px;
+    border: 1px solid #ddd;
+    width: 100%;
+    max-width: 400px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-container input:focus {
+    border-color: var(--color-primario);
+    box-shadow: 0 0 8px rgba(255, 99, 71, 0.2);
+}
+
+/* Grilla y Tarjetas de Productos */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background: var(--color-blanco);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s;
+}
+
+.product-card:hover { transform: translateY(-5px); }
+
+.product-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background-color: #eee;
+}
+
+.product-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-price {
+    color: var(--color-primario);
+    font-weight: bold;
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.product-desc {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 1rem;
+    flex-grow: 1;
+}
+
+/* Usamos la clase btn-primary global para el botón de agregar */
+.btn-add {
+    width: 100%;
+    padding: 12px;
+    font-weight: bold;
+    background-color: var(--color-primario);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.no-results {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 2rem;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .store-container { grid-template-columns: 1fr; }
+    .search-container input { max-width: 100%; }
+}

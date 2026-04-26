@@ -20,7 +20,69 @@ body {
     line-height: 1.6;
 }
 
-/* Clases de utilidad para varias páginas */
+/* --- NUEVO HEADER UNIFICADO --- */
+
+.main-header {
+    background-color: var(--color-blanco);
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.nav-actions {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--color-texto);
+    font-weight: 500;
+    padding: 5px 0;
+    transition: color 0.3s ease;
+}
+
+/* El subrayado naranja para la página activa */
+.nav-link.active {
+    color: var(--color-primario);
+    border-bottom: 2px solid var(--color-primario);
+}
+
+.nav-link:hover {
+    color: var(--color-primario);
+}
+
+/* Botón Salir con borde naranja */
+.btn-logout {
+    background: none;
+    border: 1px solid var(--color-primario);
+    color: var(--color-primario);
+    padding: 6px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-logout:hover {
+    background-color: var(--color-primario);
+    color: white;
+}
+
+/* --- CLASES DE UTILIDAD --- */
+
 .btn-primary {
     background-color: var(--color-primario);
     color: white;
@@ -43,30 +105,16 @@ body {
     padding: 20px;
 }
 
-header {
-    background-color: var(--color-blanco);
-    padding: 1rem 2rem;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 1000;
+/* Estilo para botones de agregar cuando no hay stock */
+.btn-add:disabled {
+    background-color: #ccc !important;
+    color: #888 !important;
+    cursor: not-allowed !important;
+    border: none !important;
+    box-shadow: none !important;
+    opacity: 0.8;
 }
 
-.nav-links {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: var(--color-texto);
-    font-weight: 500;
-}
-
-.nav-links a:hover {
-    color: var(--color-primario);
+.hidden {
+    display: none !important;
 }

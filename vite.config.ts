@@ -8,6 +8,8 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         login: resolve(__dirname, 'src/pages/auth/login/login.html'),
         registro: resolve(__dirname, 'src/pages/auth/registro/registro.html'),
+        storeHome: resolve(__dirname, 'src/pages/store/home/home.html'),
+        storeCart: resolve(__dirname, 'src/pages/store/cart/cart.html'),
         clientHome: resolve(__dirname, 'src/pages/client/home/client.html'),
         adminHome: resolve(__dirname, 'src/pages/admin/home/admin.html'),
       }

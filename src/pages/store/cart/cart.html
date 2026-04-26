@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Store - Mi Carrito</title>
+</head>
+<body>
+    <script type="module" src="/src/main.ts"></script>
+
+    <header class="main-header">
+        <div class="header-container">
+            <h1>FOOD STORE</h1>
+            <nav class="nav-actions">
+                <a href="/src/pages/store/home/home.html" class="nav-link" id="link-catalogo">Catálogo</a>
+                <a href="/src/pages/store/cart/cart.html" class="nav-link active" id="link-carrito">
+                    Carrito 🛒 <span id="cart-count">0</span>
+                </a>
+                <button id="logoutButton" class="btn-logout">Salir</button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="cart-container">
+        <section class="cart-content card">
+            <div id="cart-items"></div>
+            
+            <div id="cart-empty-msg" class="empty-state hidden">
+                <div class="empty-icon">🛒</div>
+                <h2>Tu carrito está vacío</h2>
+                <p>Parece que aún no has añadido nada a tu pedido.</p>
+                <a href="../home/home.html" class="btn-primary">Ir al catálogo</a>
+            </div>
+        </section>
+
+        <section class="cart-summary card">
+            <h3>Resumen</h3>
+            <div class="summary-row">
+                <span>Total:</span>
+                <span id="cart-total">$0</span>
+            </div>
+
+            <div class="checkout-wrapper">
+                <button id="btn-checkout" class="btn-primary" disabled>Finalizar Compra</button>
+                <p class="disclaimer">El checkout no está disponible en esta versión</p>
+            </div>
+
+            <button id="btn-clear-cart" class="btn-clear">Vaciar Carrito</button>
+        </section>
+    </main>
+
+    <script type="module" src="./cart.ts"></script>
+</body>
+</html>
