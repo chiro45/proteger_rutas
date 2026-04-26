@@ -8,6 +8,7 @@ import type { Product, CartItem } from '../../../types/product';
 // --- Elementos del DOM ---
 const productsGrid = document.getElementById('products-grid') as HTMLDivElement;
 const categoryList = document.getElementById('category-list') as HTMLUListElement;
+const filterStatus = document.getElementById('filter-status') as HTMLDivElement;
 const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
 const logoutBtn = document.getElementById('logoutButton') as HTMLButtonElement | null;
 
@@ -131,13 +132,40 @@ const renderCategories = () => {
 
 const applyFilters = () => {
     const searchText = searchInput ? searchInput.value.toLowerCase().trim() : '';
+    
+    // 1. Filtrar los productos
     filteredProducts = PRODUCTS.filter((product: Product) => {
         const matchesName = product.nombre.toLowerCase().includes(searchText);
         const matchesCategory = activeCategory === 'all' || 
             product.categorias.some((c: ICategory) => c.nombre === activeCategory);
         return matchesName && matchesCategory;
     });
+
+    // 2. Actualizar el mensaje de estado
+    updateFilterStatus(searchText);
+
+    // 3. Renderizar
     renderProducts();
+};
+
+const updateFilterStatus = (searchText: string) => {
+    if (!filterStatus) return;
+
+    // Si no hay búsqueda ni categoría seleccionada (estamos en "Todas"), ocultamos
+    if (searchText === '' && activeCategory === 'all') {
+        filterStatus.classList.add('hidden');
+        return;
+    }
+
+    filterStatus.classList.remove('hidden');
+    
+    // Si hay búsqueda, priorizamos ese mensaje
+    if (searchText !== '') {
+        filterStatus.textContent = `Resultados para "${searchText}" (${filteredProducts.length})`;
+    } else {
+        // Si solo es categoría, lo hacemos más sutil
+        filterStatus.textContent = `${activeCategory} • ${filteredProducts.length} productos`;
+    }
 };
 
 // --- Inicialización y Eventos ---

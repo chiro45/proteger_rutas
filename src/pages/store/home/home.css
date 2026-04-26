@@ -50,6 +50,18 @@
     box-shadow: 0 0 8px rgba(255, 99, 71, 0.2);
 }
 
+.filter-status {
+    margin: -1rem 0 1.5rem 0.5rem;
+    font-size: 0.85rem;
+    color: #888;
+    font-style: italic;
+    display: block;
+}
+
+.filter-status.hidden {
+    display: none;
+}
+
 /* Grilla y Tarjetas de Productos */
 .products-grid {
     display: grid;
