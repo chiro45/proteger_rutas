@@ -20,7 +20,7 @@ body {
     line-height: 1.6;
 }
 
-/* --- NUEVO HEADER UNIFICADO --- */
+/* --- Estilos para el header --- */
 
 .main-header {
     background-color: var(--color-blanco);
@@ -54,7 +54,7 @@ body {
     transition: color 0.3s ease;
 }
 
-/* El subrayado naranja para la página activa */
+/* Subrayado naranja para la página activa */
 .nav-link.active {
     color: var(--color-primario);
     border-bottom: 2px solid var(--color-primario);
@@ -81,7 +81,7 @@ body {
     color: white;
 }
 
-/* --- CLASES DE UTILIDAD --- */
+/* --- Clases de utilidad --- */
 
 .btn-primary {
     background-color: var(--color-primario);
@@ -121,7 +121,6 @@ body {
     bottom: 20px;
     left: 50%;
     transform: translateX(-50%) translateY(100px);
-    /* Usamos tu variable de color primario (Tomato) */
     background-color: var(--color-primario); 
     color: white;
     padding: 12px 25px;
@@ -143,8 +142,8 @@ body {
 
 /* --- Estado del botón Agregado --- */
 .btn-add.added {
-    background-color: #e67e22 !important; /* Un naranja distinto o verde */
-    pointer-events: none; /* Evita doble clics rápidos */
+    background-color: #e67e22 !important;
+    pointer-events: none;
 }
 
 .hidden {
