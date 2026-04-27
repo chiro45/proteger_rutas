@@ -12,11 +12,11 @@ const filterStatus = document.getElementById('filter-status') as HTMLDivElement;
 const searchInput = document.getElementById('search-input') as HTMLInputElement | null;
 const logoutBtn = document.getElementById('logoutButton') as HTMLButtonElement | null;
 
-// --- Estado de la App ---
+// --- Estado de la app ---
 let filteredProducts = [...PRODUCTS];
 let activeCategory = 'all';
 
-// --- Funciones de Carrito ---
+// --- Funciones de carrito ---
 const getCart = (): CartItem[] => {
     return JSON.parse(localStorage.getItem('cart') || '[]');
 };
@@ -38,7 +38,7 @@ const addToCart = (productId: number, button: HTMLButtonElement) => {
     localStorage.setItem('cart', JSON.stringify(cart));
     updateCartCounter();
 
-    // --- FEEDBACK VISUAL TEMPORAL ---
+    // --- Feedback visual temporal ---
     
     // 1. Cambiar estado del botón
     const originalContent = button.innerHTML;
@@ -46,11 +46,11 @@ const addToCart = (productId: number, button: HTMLButtonElement) => {
     button.innerHTML = '✓ Agregado';
     button.disabled = true;
 
-    // 2. Mostrar el Toast Tomato
+    // 2. Mostrar toast de confirmación
     const toast = document.getElementById('toast');
     toast?.classList.add('show');
 
-    // 3. Regresar a la normalidad tras 2 segundos
+    // 3. Regresar tras 2 segundos
     setTimeout(() => {
         toast?.classList.remove('show');
         
@@ -159,11 +159,10 @@ const updateFilterStatus = (searchText: string) => {
 
     filterStatus.classList.remove('hidden');
     
-    // Si hay búsqueda, priorizamos ese mensaje
+    // Si hay búsqueda, se prioriza el mensaje
     if (searchText !== '') {
         filterStatus.textContent = `Resultados para "${searchText}" (${filteredProducts.length})`;
     } else {
-        // Si solo es categoría, lo hacemos más sutil
         filterStatus.textContent = `${activeCategory} • ${filteredProducts.length} productos`;
     }
 };

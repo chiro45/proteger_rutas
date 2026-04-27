@@ -11,7 +11,7 @@ const btnCheckout = document.getElementById('btn-checkout') as HTMLButtonElement
 const logoutBtn = document.getElementById('logoutButton') as HTMLButtonElement;
 const btnClearCart = document.getElementById('btn-clear-cart') as HTMLButtonElement;
 
-// --- Funciones de Lógica ---
+// --- Funciones de lógica ---
 
 /**
  * Obtiene los productos del localStorage
@@ -46,7 +46,7 @@ const updateQuantity = (id: number, delta: number) => {
 
     if (itemIndex !== -1) {
         cart[itemIndex].cantidad += delta;
-        // Si la cantidad es 0 o menor, eliminamos el producto
+        // Si la cantidad es 0 o menor se elimina el producto
         if (cart[itemIndex].cantidad <= 0) {
             cart = cart.filter(item => item.id !== id);
         }
@@ -64,15 +64,14 @@ const removeFromCart = (id: number) => {
 };
 
 /**
- * Función Maestra: Renderiza la lista, el total y el contador
+ * Renderiza la lista, el total y el contador
  */
 const renderCart = () => {
     const cart = getCart();
     
-    // Sincronizamos el contador del header siempre
+    // Sincronizar el contador del header
     updateCartCounter(cart);
 
-    // El botón de checkout permanece deshabilitado según consigna
     if (btnCheckout) btnCheckout.disabled = true;
 
     if (cartItemsContainer) cartItemsContainer.innerHTML = '';
@@ -85,7 +84,7 @@ const renderCart = () => {
         return; 
     }
 
-    // Si hay productos, mostramos los controles necesarios
+    // Si hay productos, se muestran los controles necesarios
     emptyMsg?.classList.add('hidden'); 
     if (btnClearCart) btnClearCart.style.display = 'block';
 
@@ -122,18 +121,16 @@ const renderCart = () => {
 };
 
 // --- Inicialización y Eventos ---
-
 document.addEventListener('DOMContentLoaded', () => {
     renderCart();
 
-    // Delegación de eventos para optimizar rendimiento
     cartItemsContainer?.addEventListener('click', (e) => {
         const target = e.target as HTMLElement;
         const id = Number(target.dataset.id);
 
         if (target.classList.contains('btn-minus') || target.classList.contains('btn-plus')) {
-            const delta = target.classList.contains('btn-plus') ? 1 : -1;
-            updateQuantity(id, delta);
+            const amount = target.classList.contains('btn-plus') ? 1 : -1;
+            updateQuantity(id, amount);
         } 
         else if (target.classList.contains('btn-remove-text')) {
             removeFromCart(id);

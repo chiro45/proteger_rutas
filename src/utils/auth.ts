@@ -1,16 +1,16 @@
 import type { IUser } from "../types/IUser";
 import type { Rol } from "../types/Rol";
-import { getUSer, removeUser } from "./localStorage";
+import { getUser, removeUser } from "./localStorage";
 import { navigate } from "./navigate";
 
-export const checkAuhtUser = (
+export const checkAuthUser = (
   redireccion1: string,
   redireccion2: string,
   rol: Rol
 ) => {
   console.log("comienzo de checkeo");
 
-  const user = getUSer();
+  const user = getUser();
 
   if (!user) {
     console.log("no existe en local");

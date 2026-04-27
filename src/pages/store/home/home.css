@@ -1,4 +1,4 @@
-/* Layout Principal de la Tienda */
+/* Layout principal de la tienda */
 .store-container {
     display: grid;
     grid-template-columns: 250px 1fr;
@@ -8,7 +8,7 @@
     padding: 0 20px;
 }
 
-/* Sidebar de Categorías */
+/* Sidebar de categorías */
 .sidebar { height: fit-content; }
 
 #category-list {
@@ -36,7 +36,7 @@
 }
 
 .search-container input {
-    padding: 12px 20px; /* Un poquito más de padding para que se vea como la imagen */
+    padding: 12px 20px;
     border-radius: 25px;
     border: 1px solid #ddd;
     width: 100%;
@@ -109,7 +109,6 @@
     flex-grow: 1;
 }
 
-/* Usamos la clase btn-primary global para el botón de agregar */
 .btn-add {
     width: 100%;
     padding: 12px;
