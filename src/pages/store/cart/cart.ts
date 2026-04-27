@@ -12,16 +12,24 @@ const logoutBtn = document.getElementById('logoutButton') as HTMLButtonElement;
 const btnClearCart = document.getElementById('btn-clear-cart') as HTMLButtonElement;
 
 // --- Funciones de Lógica ---
+
+/**
+ * Obtiene los productos del localStorage
+ */
 const getCart = (): CartItem[] => JSON.parse(localStorage.getItem('cart') || '[]');
 
+/**
+ * Guarda el estado actual y dispara la actualización total de la vista
+ */
 const saveCart = (cart: CartItem[]) => {
     localStorage.setItem('cart', JSON.stringify(cart));
-    renderCart();
-    updateCartCounter();
+    renderCart(); 
 };
 
-const updateCartCounter = () => {
-    const cart = getCart();
+/**
+ * Actualiza el contador numérico del header
+ */
+const updateCartCounter = (cart: CartItem[]) => {
     const count = cart.reduce((acc, item) => acc + item.cantidad, 0);
     const counterElement = document.getElementById('cart-count');
     if (counterElement) {
@@ -29,12 +37,16 @@ const updateCartCounter = () => {
     }
 };
 
+/**
+ * Incrementa o decrementa la cantidad de un producto
+ */
 const updateQuantity = (id: number, delta: number) => {
     let cart = getCart();
     const itemIndex = cart.findIndex(item => item.id === id);
 
     if (itemIndex !== -1) {
         cart[itemIndex].cantidad += delta;
+        // Si la cantidad es 0 o menor, eliminamos el producto
         if (cart[itemIndex].cantidad <= 0) {
             cart = cart.filter(item => item.id !== id);
         }
@@ -42,23 +54,30 @@ const updateQuantity = (id: number, delta: number) => {
     }
 };
 
-// Función para eliminar el producto completo instantáneamente
+/**
+ * Elimina un producto del carrito sin importar la cantidad
+ */
 const removeFromCart = (id: number) => {
     let cart = getCart();
     cart = cart.filter(item => item.id !== id);
     saveCart(cart);
 };
 
+/**
+ * Función Maestra: Renderiza la lista, el total y el contador
+ */
 const renderCart = () => {
     const cart = getCart();
     
-    // Aseguramos que el botón Finalizar esté deshabilitado
-    if (btnCheckout) {
-        btnCheckout.disabled = true;
-    }
+    // Sincronizamos el contador del header siempre
+    updateCartCounter(cart);
+
+    // El botón de checkout permanece deshabilitado según consigna
+    if (btnCheckout) btnCheckout.disabled = true;
 
     if (cartItemsContainer) cartItemsContainer.innerHTML = '';
 
+    // Manejo de estado vacío
     if (cart.length === 0) {
         emptyMsg?.classList.remove('hidden');
         if (btnClearCart) btnClearCart.style.display = 'none';
@@ -66,6 +85,7 @@ const renderCart = () => {
         return; 
     }
 
+    // Si hay productos, mostramos los controles necesarios
     emptyMsg?.classList.add('hidden'); 
     if (btnClearCart) btnClearCart.style.display = 'block';
 
@@ -76,7 +96,6 @@ const renderCart = () => {
 
         const itemRow = document.createElement('div');
         itemRow.className = 'cart-item';
-        // Estructura actualizada: Info a la izquierda, Acciones a la derecha
         itemRow.innerHTML = `
             <div class="item-main-info">
                 <div class="item-text">
@@ -103,20 +122,19 @@ const renderCart = () => {
 };
 
 // --- Inicialización y Eventos ---
+
 document.addEventListener('DOMContentLoaded', () => {
     renderCart();
-    updateCartCounter();
 
+    // Delegación de eventos para optimizar rendimiento
     cartItemsContainer?.addEventListener('click', (e) => {
         const target = e.target as HTMLElement;
         const id = Number(target.dataset.id);
 
-        // Lógica de sumar/restar
         if (target.classList.contains('btn-minus') || target.classList.contains('btn-plus')) {
             const delta = target.classList.contains('btn-plus') ? 1 : -1;
             updateQuantity(id, delta);
         } 
-        // Lógica de eliminar (Sin alert por tu pedido de QA)
         else if (target.classList.contains('btn-remove-text')) {
             removeFromCart(id);
         }
@@ -124,12 +142,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     logoutBtn?.addEventListener('click', () => logout());
     
-    // El botón Vaciar Carrito sí mantiene el confirm por seguridad global
     btnClearCart?.addEventListener('click', () => {
-        if (confirm('¿Estás seguro de que deseas vaciar todo el carrito?')) {
             localStorage.removeItem('cart');
             renderCart();
-            updateCartCounter();
-        }
     });
 });
