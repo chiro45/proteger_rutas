@@ -125,14 +125,14 @@ document.addEventListener('DOMContentLoaded', () => {
     renderCart();
 
     cartItemsContainer?.addEventListener('click', (e) => {
-        const target = e.target as HTMLElement;
-        const id = Number(target.dataset.id);
+        const clickedElement = e.target as HTMLElement;
+        const id = Number(clickedElement.dataset.id);
 
-        if (target.classList.contains('btn-minus') || target.classList.contains('btn-plus')) {
-            const amount = target.classList.contains('btn-plus') ? 1 : -1;
+        if (clickedElement.classList.contains('btn-minus') || clickedElement.classList.contains('btn-plus')) {
+            const amount = clickedElement.classList.contains('btn-plus') ? 1 : -1;
             updateQuantity(id, amount);
         } 
-        else if (target.classList.contains('btn-remove-text')) {
+        else if (clickedElement.classList.contains('btn-remove-text')) {
             removeFromCart(id);
         }
     });
